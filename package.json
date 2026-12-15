@@ -1,0 +1,26 @@
+{
+  "name": "env-contract",
+  "version": "0.1.0",
+  "description": "Fail the build when your code needs an environment variable that your 1Claw vault does not have",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "env-contract": "src/env-contract.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts",
+    "env-contract": "node --env-file-if-exists=.env src/env-contract.ts"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.24"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
